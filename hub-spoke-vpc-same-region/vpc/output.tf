@@ -59,7 +59,7 @@ output "spoke2-sg-vpc-private-rtb" {
 output "regions" {
   description = "Regions of VPC"
   value = {
-    hub = var.region1
+    hub   = var.region1
     spoke = var.region2
   }
 }

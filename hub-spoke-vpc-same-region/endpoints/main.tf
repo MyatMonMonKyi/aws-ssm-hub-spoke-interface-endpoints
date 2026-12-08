@@ -38,7 +38,7 @@ resource "aws_vpc_endpoint" "ssm" {
   subnet_ids        = data.terraform_remote_state.vpc.outputs.hub-sg-vpc-private-subnets
 
   security_group_ids  = [module.hub-endpoints-sg.id]
-  private_dns_enabled = false
+  private_dns_enabled = false //true with no need PHZ
 
   tags = {
     Name = "${var.hub-prefix}-ssm-endpoint"
@@ -53,7 +53,7 @@ resource "aws_vpc_endpoint" "ssmmessages" {
   subnet_ids        = data.terraform_remote_state.vpc.outputs.hub-sg-vpc-private-subnets
 
   security_group_ids  = [module.hub-endpoints-sg.id]
-  private_dns_enabled = false
+  private_dns_enabled = false //true with no need PHZ
 
   tags = {
     Name = "${var.hub-prefix}-ssmmessages-endpoint"
@@ -68,7 +68,7 @@ resource "aws_vpc_endpoint" "ec2messages" {
   subnet_ids        = data.terraform_remote_state.vpc.outputs.hub-sg-vpc-private-subnets
 
   security_group_ids  = [module.hub-endpoints-sg.id]
-  private_dns_enabled = false
+  private_dns_enabled = false //true with no need PHZ
 
   tags = {
     Name = "${var.hub-prefix}-ec2messages-endpoint"
@@ -83,7 +83,7 @@ resource "aws_vpc_endpoint" "s3" {
   subnet_ids        = data.terraform_remote_state.vpc.outputs.hub-sg-vpc-private-subnets
 
   security_group_ids  = [module.hub-endpoints-sg.id]
-  private_dns_enabled = false
+  private_dns_enabled = false //true with gateway endpoint type
 
   tags = {
     Name = "${var.hub-prefix}-s3-endpoint"

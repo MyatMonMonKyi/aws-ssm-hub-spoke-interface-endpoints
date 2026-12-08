@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# Log everything with timestamps
+exec > /var/log/user-data.log 2>&1
+
+echo "$(date): Starting SSM Agent installation ..."
+
+# Test network connectivity first, this should not work.
+echo "$(date): Testing network connectivity..."
+ping -c 3 8.8.8.8 || echo "No internet connectivity"
+
+# Skip apt-get update since we don't have internet access for package repos
+# Most base Ubuntu AMIs already have wget installed
+
+# Download SSM Agent from S3 via Gateway Endpoint
+cd /tmp
+
+echo "$(date): Downloading SSM Agent from S3..."
+if wget -v https://s3.ap-southeast-1.amazonaws.com/amazon-ssm-ap-southeast-1/latest/debian_amd64/amazon-ssm-agent.deb; then
+  echo "$(date): Downloaded SSM Agent successfully"
+
+  # Install the SSM Agent package
+  echo "$(date): Installing SSM Agent..."
+  dpkg -i amazon-ssm-agent.deb
+
+  # Start and enable services
+  echo "$(date): Starting SSM Agent ..."
+  systemctl enable amazon-ssm-agent
+  systemctl start amazon-ssm-agent
+
+  echo "$(date): SSM Agent configured successfully"
+
+  # Check service status
+  systemctl status amazon-ssm-agent
+
+else
+  echo "$(date): Failed to download SSM Agent from S3"
+  exit 1
+fi
+
+echo "$(date): User data script completed"
